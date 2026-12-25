@@ -53,5 +53,16 @@ jobs:
         with:
           tagName: v__VERSION__
           releaseName: Flocus Pomo v__VERSION__
+          releaseBody: |
+            Unduh satu file sesuai sistemmu di bagian **Assets**:
+
+            - **macOS** (Intel dan Apple Silicon): `.dmg`, lalu seret ke Applications
+            - **Windows 10 / 11**: `-setup.exe`, lalu ikuti langkahnya
+            - **Ubuntu, Debian**: `.deb`
+            - **Fedora, openSUSE**: `.rpm`
+            - **Linux lainnya**: `.AppImage`
+
+            Aplikasi ini belum punya sertifikat penerbit, jadi macOS dan Windows memberi peringatan saat pertama dibuka. Cara melewatinya ada di [README](https://github.com/alfannite/flocus-pomo#pasang).
           releaseDraft: true
+          uploadUpdaterJson: false
           args: ${{ matrix.args }}

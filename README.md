@@ -38,46 +38,43 @@ Tidak perlu akun atau login. Pengaturan disimpan di komputermu sendiri.
 
 ## Pasang
 
+Tidak perlu terminal atau npm. Buka **[halaman Releases](https://github.com/alfannite/flocus-pomo/releases)**, lalu unduh satu file yang sesuai:
+
+| Sistem | File yang diunduh |
+|---|---|
+| macOS (Intel dan Apple Silicon) | yang berakhiran `.dmg` |
+| Windows 10 / 11 | yang berakhiran `-setup.exe` |
+| Ubuntu, Debian | yang berakhiran `.deb` |
+| Fedora, openSUSE | yang berakhiran `.rpm` |
+| Linux lainnya | yang berakhiran `.AppImage` |
+
 > [!NOTE]
-> Installer siap unduh belum tersedia. Untuk saat ini, buat sendiri dengan langkah di bawah.
-> Baru versi macOS (Intel) yang sudah dijalankan dan diuji. Windows dan Linux belum.
+> Kalau halamannya masih kosong, rilis pertama sedang disiapkan. Baru versi macOS Intel yang sudah diuji langsung.
 
-### 1. Siapkan kebutuhannya
+### macOS
 
-| Sistem | Yang dibutuhkan |
+1. Buka file `.dmg`.
+2. Seret **Flocus Pomo** ke folder **Applications**.
+3. Buka dari Applications. Saat pertama kali, macOS akan memblokirnya karena aplikasi ini belum punya sertifikat Apple.
+4. Buka **Pengaturan Sistem > Privasi & Keamanan**, gulir ke bawah, lalu klik **Tetap Buka**. Ini cukup sekali.
+
+### Windows
+
+1. Klik dua kali file `-setup.exe`.
+2. Kalau muncul "Windows protected your PC", klik **More info**, lalu **Run anyway**. Peringatan ini muncul karena aplikasinya belum punya sertifikat penerbit.
+3. Ikuti langkahnya sampai selesai, lalu buka **Flocus Pomo** dari menu Start.
+
+### Linux
+
+Buka file `.deb` atau `.rpm` dengan pengelola aplikasi. Untuk `.AppImage`, izinkan file itu dijalankan sebagai program, lalu klik dua kali.
+
+### Mencopot
+
+| Sistem | Caranya |
 |---|---|
-| Semua | [Node.js](https://nodejs.org) 20.19+ atau 22.12+, dan [Rust](https://rustup.rs) |
-| macOS | Xcode Command Line Tools (`xcode-select --install`). Aplikasi Xcode tidak perlu |
-| Windows | [Microsoft C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/), pilih "Desktop development with C++" |
-| Linux | WebKitGTK 4.1 dan pustaka pendukung, lihat [panduan Tauri](https://v2.tauri.app/start/prerequisites/#linux) |
-
-### 2. Buat installernya
-
-```bash
-git clone https://github.com/alfannite/flocus-pomo.git
-cd flocus-pomo
-npm install
-```
-
-Lalu jalankan perintah sesuai sistemmu:
-
-| Sistem | Perintah |
-|---|---|
-| macOS | `npm run tauri build -- --bundles app,dmg` |
-| Windows | `npm run tauri build -- --bundles nsis` |
-| Linux | `npm run tauri build -- --bundles deb,rpm,appimage` |
-
-Hasilnya ada di `src-tauri/target/release/bundle/`.
-
-### 3. Pasang, dan cara mencopotnya
-
-| Sistem | Pasang | Copot |
-|---|---|---|
-| macOS | Buka `.dmg`, seret **Flocus Pomo** ke **Applications** | Tutup penuh, lalu pindahkan aplikasinya ke Tong Sampah |
-| Windows | Jalankan installer `.exe` | **Settings > Apps > Flocus Pomo > Uninstall** |
-| Linux | Pasang `.deb` atau `.rpm`, atau jalankan `.AppImage` | Lewat pengelola paket, atau hapus file AppImage |
-
-Aplikasi ini belum punya sertifikat penerbit. Kalau installernya dipindah ke komputer lain, macOS dan Windows akan memberi peringatan saat pertama dibuka.
+| macOS | Tutup penuh, lalu pindahkan aplikasinya ke Tong Sampah |
+| Windows | **Settings > Apps > Flocus Pomo > Uninstall** |
+| Linux | Lewat pengelola aplikasi, atau hapus file AppImage |
 
 ## Cara pakai
 
@@ -156,10 +153,29 @@ Matikan **Animasi air** di Pengaturan. Itu bagian yang paling banyak memakai pro
 
 ## Pengembangan
 
+Bagian ini hanya untuk yang ingin mengubah kodenya.
+
+| Sistem | Yang dibutuhkan |
+|---|---|
+| Semua | [Node.js](https://nodejs.org) 20.19+ atau 22.12+, dan [Rust](https://rustup.rs) |
+| macOS | Xcode Command Line Tools (`xcode-select --install`). Aplikasi Xcode tidak perlu |
+| Windows | [Microsoft C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/), pilih "Desktop development with C++" |
+| Linux | WebKitGTK 4.1 dan pustaka pendukung, lihat [panduan Tauri](https://v2.tauri.app/start/prerequisites/#linux) |
+
 ```bash
+git clone https://github.com/alfannite/flocus-pomo.git
+cd flocus-pomo
 npm install
 npm run tauri dev   # jalankan dengan muat ulang otomatis
 npm test            # tes logika timer, pengaturan, dan Spotify
+```
+
+Untuk membuat installer sendiri, tambahkan jenis paket sesuai sistemmu. Hasilnya ada di `src-tauri/target/release/bundle/`.
+
+```bash
+npm run tauri build -- --bundles app,dmg            # macOS
+npm run tauri build -- --bundles nsis               # Windows
+npm run tauri build -- --bundles deb,rpm,appimage   # Linux
 ```
 
 Dibuat dengan [Tauri 2](https://v2.tauri.app) (Rust), Vite, dan JavaScript tanpa framework.
