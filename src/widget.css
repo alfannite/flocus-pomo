@@ -1,0 +1,186 @@
+:root {
+  --ink: #fff;
+  --tint: 10 75 214;
+  --strength: 0.25;
+  --radius: 30px;
+  --mx: 50%;
+  --my: 0%;
+  --spring: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; background: transparent; overflow: hidden; }
+
+body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius);
+  color: var(--ink);
+  font: 500 13px/1.25 -apple-system, "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+  -webkit-font-smoothing: antialiased;
+}
+[hidden] { display: none !important; }
+
+/* Bukan di body langsung: latar body merambat ke seluruh jendela dan mengabaikan radius. */
+body::before { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+body.macos::before {
+  background: linear-gradient(165deg, rgb(var(--tint) / calc(var(--strength) * 0.75)), rgb(var(--tint) / var(--strength)));
+}
+/* Di luar macOS tidak ada Liquid Glass, jadi badan dan tepi kacanya digambar CSS. */
+body:not(.macos)::before {
+  background:
+    linear-gradient(160deg, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0.05) 45%, rgb(255 255 255 / 0.12)),
+    rgb(var(--tint) / calc(0.35 + var(--strength) * 0.6));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22), inset 0 1px 1px rgb(255 255 255 / 0.5);
+}
+
+/* ---------- air dan kilau ---------- */
+
+#water, #sheen, #ripple {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+}
+#water { overflow: hidden; transform: translateZ(0); transition: opacity 0.6s; }
+/* Yang bergerak kotak HTML-nya, bukan isi SVG, supaya digeser GPU tanpa menggambar ulang. */
+#level {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(0, calc((1 - var(--level, 0)) * 100% + 6px), 0);
+}
+/* Hanya untuk lompatan besar; per detik geseran airnya kurang dari satu piksel. */
+body.surge #level { transition: transform 1.2s cubic-bezier(0.3, 0, 0.2, 1); }
+#level svg {
+  position: absolute;
+  left: 0;
+  top: -6px;
+  width: 200%;
+  height: calc(100% + 14px);
+  will-change: transform;
+}
+#water path { stroke: none; fill: rgb(255 255 255 / 0.12); }
+body.dry #water { display: none; }
+
+#sheen {
+  opacity: 0;
+  transition: opacity 0.35s;
+  background: radial-gradient(150px circle at var(--mx) var(--my), rgb(255 255 255 / 0.2), transparent 70%);
+}
+body.hover #sheen { opacity: 1; }
+
+/* ---------- jam ---------- */
+
+main {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 16px 0 22px;
+  text-shadow: 0 1px 6px rgb(0 0 0 / 0.22);
+}
+#label { display: flex; align-items: center; gap: 8px; font-weight: 600; white-space: nowrap; }
+#dots { display: inline-flex; gap: 4px; }
+#dots i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: 0.45; transition: opacity 0.4s; }
+#dots i.on { opacity: 1; }
+
+#time {
+  display: flex;
+  font-size: 47px;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#time.long { font-size: 38px; }
+#time .d { position: relative; display: inline-block; }
+#time .d span { display: inline-block; }
+#time .d span.old { position: absolute; left: 0; top: 0; }
+/* Angka baru mengembun masuk, angka lama larut ke bawah. */
+body:not(.dry) #time .in { animation: digit-in 0.42s var(--spring) both; }
+body:not(.dry) #time .old { animation: digit-out 0.28s ease-in both; }
+@keyframes digit-in { from { opacity: 0; transform: translateY(-0.28em) scale(0.86, 1.12); } }
+@keyframes digit-out { to { opacity: 0; transform: translateY(0.3em) scale(1.1, 0.8); } }
+
+.font-sans #time { font-family: -apple-system, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", Inter, Cantarell, system-ui, sans-serif; }
+.font-rounded #time { font-family: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", Quicksand, Nunito, system-ui, sans-serif; }
+.font-serif #time { font-family: ui-serif, "New York", Cambria, "Noto Serif", Georgia, serif; }
+.font-mono #time { font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; letter-spacing: -0.05em; }
+
+/* ---------- tombol ---------- */
+
+button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: inherit;
+  background: rgb(255 255 255 / 0.16);
+  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.35), inset 0 1px 0.5px rgb(255 255 255 / 0.3);
+  transition: transform 0.45s var(--spring), background 0.2s;
+}
+button:hover { background: rgb(255 255 255 / 0.28); }
+button:active { transform: scale(1.14, 1.08); transition-duration: 0.12s; }
+button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+button.main { width: 44px; height: 44px; background: #fff; color: #0b62e8; box-shadow: none; }
+button.main:hover { background: rgb(255 255 255 / 0.88); }
+svg { width: 60%; height: 60%; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+svg.fill { fill: currentColor; stroke: none; }
+#controls { flex: none; display: flex; align-items: center; gap: 7px; }
+
+/* ---------- ukuran ---------- */
+
+.small main { justify-content: center; padding: 0; }
+.small #label, .small #controls { display: none; }
+.small #time { font-size: 42px; }
+.small #time.long { font-size: 34px; }
+
+.large main { flex-direction: column; justify-content: center; gap: 12px; padding: 0; }
+.large #face { display: flex; flex-direction: column; align-items: center; }
+.large #time { font-size: 80px; }
+.large #time.long { font-size: 64px; }
+.large #controls { gap: 14px; }
+.large #controls button:not(.main) { width: 36px; height: 36px; }
+
+.clock #controls, .clock #dots { display: none; }
+.clock.medium main { justify-content: center; }
+.clock.medium #face { display: flex; flex-direction: column; align-items: center; }
+
+/* ---------- Spotify ---------- */
+
+#music {
+  position: relative;
+  flex: none;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px 10px;
+}
+.small #music { display: none; }
+#art { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 11px; overflow: hidden; background: rgb(255 255 255 / 0.16); }
+#art img { width: 100%; height: 100%; object-fit: cover; }
+#song { flex: 1; min-width: 0; display: grid; text-shadow: 0 1px 4px rgb(0 0 0 / 0.25); }
+#song b, #song small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#song b { font-weight: 600; }
+#song small { font-size: 12px; opacity: 0.8; }
+#player { display: flex; gap: 2px; }
+#player button { width: 30px; height: 30px; background: none; box-shadow: none; }
+#player button:hover { background: rgb(255 255 255 / 0.2); }
+#player svg { width: 72%; height: 72%; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

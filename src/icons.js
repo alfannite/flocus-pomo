@@ -1,0 +1,3 @@
+export const PLAY = '<path fill="currentColor" stroke="none" d="M7 5.300v13.400c0 .9 1 1.400 1.700.9l9.800-6.700a1.100 1.100 0 0 0 0-1.800L8.700 4.400c-.7-.5-1.700 0-1.700.9Z"/>';
+export const PAUSE = '<path fill="currentColor" stroke="none" d="M7.300 4.800h1.900c.6 0 1 .4 1 1v12.400c0 .6-.4 1-1 1H7.300c-.6 0-1-.4-1-1V5.800c0-.6.4-1 1-1Zm7.500 0h1.900c.6 0 1 .4 1 1v12.400c0 .6-.4 1-1 1h-1.900c-.6 0-1-.4-1-1V5.800c0-.6.4-1 1-1Z"/>';
+export const DOWNLOAD = '<path fill="currentColor" stroke="none" d="M10.900 4.500h2.200v7.400l2.700-2.700 1.500 1.500-5.300 5.300-5.300-5.300 1.500-1.500 2.700 2.700ZM5.500 17.700h13v2.200h-13Z"/>';

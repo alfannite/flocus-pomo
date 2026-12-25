@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>Flocus Pomo</title>
+    <link rel="stylesheet" href="/src/widget.css" />
+  </head>
+  <body data-tauri-drag-region="deep">
+    <div id="water" aria-hidden="true">
+      <div id="level">
+        <svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path /></svg>
+        <svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path /></svg>
+      </div>
+    </div>
+    <div id="sheen" aria-hidden="true"></div>
+    <canvas id="ripple" aria-hidden="true"></canvas>
+
+    <main>
+      <div id="face">
+        <p id="label"><span id="phase"></span><span id="dots" aria-hidden="true"></span></p>
+        <time id="time" role="timer"></time>
+      </div>
+      <div id="controls">
+        <button data-timer="reset" aria-label="Ulang dari awal"><svg viewBox="0 0 24 24"><path d="M5.5 12a6.5 6.5 0 1 0 2.2-4.9" /><path d="M8.6 3.4 7.4 7.4l4 1" /></svg></button>
+        <button data-timer="toggle" class="main" aria-label="Mulai"><svg viewBox="0 0 24 24"></svg></button>
+        <button data-timer="skip" aria-label="Lewati sesi"><svg viewBox="0 0 24 24" class="fill"><path d="M4.5 6.2v11.6c0 .8.9 1.3 1.6.8l8.4-5.8a1 1 0 0 0 0-1.6L6.100 5.400c-.7-.5-1.600 0-1.600.8Z" /><rect x="17" y="5.500" width="2.600" height="13" rx="1.300" /></svg></button>
+      </div>
+    </main>
+
+    <section id="music" hidden>
+      <span id="art"><img alt="" hidden /><svg viewBox="0 0 24 24" class="fill"><path d="M9 17.500V6.300c0-.5.300-.9.800-1l8-1.700c.6-.1 1.200.3 1.200 1v10.900a2.800 2.300 0 1 1-1.700-2.100V8.200l-6.600 1.400v7.900A2.800 2.300 0 1 1 9 15.400Z" /></svg></span>
+      <span id="song"><b></b><small></small></span>
+      <span id="player">
+        <button data-player="previous" aria-label="Lagu sebelumnya"><svg viewBox="0 0 24 24" class="fill"><path d="M12 6.700v10.600L4 12Zm8.500 0v10.600L12.500 12Z" /></svg></button>
+        <button data-player="toggle" aria-label="Putar"><svg viewBox="0 0 24 24"></svg></button>
+        <button data-player="next" aria-label="Lagu berikutnya"><svg viewBox="0 0 24 24" class="fill"><path d="M12 6.700v10.600L20 12Zm-8.500 0v10.600L11.500 12Z" /></svg></button>
+      </span>
+    </section>
+    <script type="module" src="/src/widget.js"></script>
+  </body>
+</html>
